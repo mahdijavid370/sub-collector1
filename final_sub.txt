@@ -76,17 +76,13 @@
   "log": {
     "loglevel": "warning"
   },
-  "burstObservatory": {
+  "observatory": {
+    "enableConcurrency": true,
+    "probeInterval": "3m",
+    "probeUrl": "https://www.gstatic.com/generate_204",
     "subjectSelector": [
       "proxy-"
-    ],
-    "pingConfig": {
-      "destination": "https://www.gstatic.com/generate_204",
-      "interval": "45s",
-      "sampling": 1,
-      "timeout": "5s",
-      "httpMethod": "HEAD"
-    }
+    ]
   },
   "outbounds": [
     {
@@ -104,8 +100,7 @@
               {
                 "encryption": "none",
                 "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -119,8 +114,7 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-1"
@@ -140,8 +134,7 @@
               {
                 "encryption": "none",
                 "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -155,8 +148,7 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-2"
@@ -184,18 +176,13 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-3"
@@ -215,8 +202,7 @@
               {
                 "encryption": "none",
                 "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -230,8 +216,7 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-4"
@@ -245,14 +230,13 @@
       "settings": {
         "vnext": [
           {
-            "address": "66.245.194.204",
+            "address": "64.176.181.131",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
                 "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -266,8 +250,7 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-5"
@@ -295,18 +278,13 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-6"
@@ -320,29 +298,35 @@
       "settings": {
         "vnext": [
           {
-            "address": "sof.edgeptr.org",
+            "address": "cdn-waw.edgeptr.org",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "level": 8
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-waw.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
+          "serverName": "cdn-waw.edgeptr.org",
           "fingerprint": "chrome",
-          "spiderX": "/"
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-7"
@@ -356,29 +340,35 @@
       "settings": {
         "vnext": [
           {
-            "address": "nbg.edgeptr.org",
+            "address": "cdn-ams.edgeptr.org",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "level": 8
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-ams.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
+          "serverName": "cdn-ams.edgeptr.org",
           "fingerprint": "chrome",
-          "spiderX": "/"
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-8"
@@ -392,12 +382,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "fra.edgeptr.org",
-            "port": 443,
+            "address": "cdn-waw.edgeptr.org",
+            "port": 8080,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
                 "level": 8
               }
             ]
@@ -405,19 +395,10 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
         }
       },
       "tag": "proxy-9"
@@ -431,29 +412,23 @@
       "settings": {
         "vnext": [
           {
-            "address": "sto.edgeptr.org",
-            "port": 443,
+            "address": "cdn-ams.edgeptr.org",
+            "port": 8080,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "level": 8
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
         }
       },
       "tag": "proxy-10"
@@ -467,14 +442,13 @@
       "settings": {
         "vnext": [
           {
-            "address": "66.245.194.204",
+            "address": "sof.edgeptr.org",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
                 "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -488,8 +462,7 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-11"
@@ -503,6 +476,142 @@
       "settings": {
         "vnext": [
           {
+            "address": "nbg.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-12"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "fra.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "ajax.aspnetcdn.com",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-13"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "sto.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-14"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "64.176.181.131",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-15"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
             "address": "lon.edgeptr.org",
             "port": 443,
             "users": [
@@ -517,165 +626,13 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
-        }
-      },
-      "tag": "proxy-12"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "sof.edgeptr.org",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
-        }
-      },
-      "tag": "proxy-13"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "nbg.edgeptr.org",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
-        }
-      },
-      "tag": "proxy-14"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "fra.edgeptr.org",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
-                "level": 8
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
-        }
-      },
-      "tag": "proxy-15"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "sto.edgeptr.org",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
       "tag": "proxy-16"
@@ -689,14 +646,157 @@
       "settings": {
         "vnext": [
           {
-            "address": "66.245.194.204",
+            "address": "cdn-waw.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-waw.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-waw.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-17"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-ams.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-ams.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-18"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-waw.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-19"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-20"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "sof.edgeptr.org",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
                 "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -710,11 +810,146 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-17"
+      "tag": "proxy-21"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "nbg.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-22"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "fra.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "ajax.aspnetcdn.com",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-23"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "sto.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-24"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "64.176.181.131",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
+          "shortId": "f0eb800bd980b00b",
+          "serverName": "www.lovelive-anime.jp",
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "proxy-25"
     },
     {
       "mux": {
@@ -739,21 +974,160 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-18"
+      "tag": "proxy-26"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-waw.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-waw.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-waw.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-27"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-ams.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-ams.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-28"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-waw.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-29"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-30"
     },
     {
       "mux": {
@@ -770,8 +1144,7 @@
               {
                 "encryption": "none",
                 "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -785,11 +1158,10 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-19"
+      "tag": "proxy-31"
     },
     {
       "mux": {
@@ -806,8 +1178,7 @@
               {
                 "encryption": "none",
                 "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -821,11 +1192,10 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-20"
+      "tag": "proxy-32"
     },
     {
       "mux": {
@@ -850,21 +1220,16 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-21"
+      "tag": "proxy-33"
     },
     {
       "mux": {
@@ -881,8 +1246,7 @@
               {
                 "encryption": "none",
                 "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -896,11 +1260,10 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-22"
+      "tag": "proxy-34"
     },
     {
       "mux": {
@@ -911,14 +1274,13 @@
       "settings": {
         "vnext": [
           {
-            "address": "66.245.194.204",
+            "address": "64.176.181.131",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
                 "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
-                "level": 8,
-                "flow": "xtls-rprx-vision"
+                "level": 8
               }
             ]
           }
@@ -932,11 +1294,10 @@
           "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
           "shortId": "f0eb800bd980b00b",
           "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome",
-          "spiderX": "/"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-23"
+      "tag": "proxy-35"
     },
     {
       "mux": {
@@ -961,21 +1322,160 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/api/v1/data",
-          "mode": "auto"
-        },
         "security": "reality",
         "realitySettings": {
           "show": false,
           "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
           "shortId": "f0eb800bd980b00b",
           "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome",
-          "spiderX": "/assets/img?v=2"
+          "fingerprint": "chrome"
         }
       },
-      "tag": "proxy-24"
+      "tag": "proxy-36"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-waw.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-waw.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-waw.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-37"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "cdn-ams.edgeptr.org"
+          },
+          "path": "/"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "cdn-ams.edgeptr.org",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-38"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-waw.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-39"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn-ams.edgeptr.org",
+            "port": 8080,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {},
+          "path": "/"
+        }
+      },
+      "tag": "proxy-40"
     },
     {
       "protocol": "freedom",
@@ -998,9 +1498,9 @@
     "levels": {
       "8": {
         "connIdle": 300,
-        "downlinkOnly": 30,
-        "handshake": 8,
-        "uplinkOnly": 30
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
       }
     },
     "system": {
@@ -1018,8 +1518,7 @@
         "strategy": {
           "type": "leastPing"
         },
-        "tag": "proxy-round",
-        "fallbackTag": "proxy-1"
+        "tag": "proxy-round"
       }
     ],
     "domainStrategy": "AsIs",
