@@ -1,59 +1,36 @@
 {
+  "remarks": "javidsub | 25 nodes in Xray | all: trojan:12, vless:13",
+  "log": {
+    "loglevel": "warning"
+  },
   "dns": {
     "hosts": {
-      "domain:googleapis.cn": "googleapis.com",
-      "dns.alidns.com": [
-        "223.5.5.5",
-        "223.6.6.6",
-        "2400:3200::1",
-        "2400:3200:baba::1"
+      "dns.google": [
+        "8.8.8.8",
+        "8.8.4.4"
       ],
       "one.one.one.one": [
         "1.1.1.1",
-        "1.0.0.1",
-        "2606:4700:4700::1111",
-        "2606:4700:4700::1001"
-      ],
-      "dns.cloudflare.com": [
-        "104.16.132.229",
-        "104.16.133.229",
-        "2606:4700::6810:84e5",
-        "2606:4700::6810:85e5"
-      ],
-      "dns.google": [
-        "8.8.8.8",
-        "8.8.4.4",
-        "2001:4860:4860::8888",
-        "2001:4860:4860::8844"
+        "1.0.0.1"
       ]
     },
     "servers": [
       "1.1.1.1",
       {
-        "address": "1.1.1.1",
+        "address": "8.8.8.8",
         "domains": [
-          "geosite:google"
+          "geosite:google",
+          "domain:dns.google"
         ]
       },
-      {
-        "address": "223.5.5.5",
-        "domains": [
-          "domain:alidns.com",
-          "domain:doh.pub",
-          "domain:dot.pub",
-          "geosite:cn"
-        ],
-        "expectIPs": [
-          "geoip:cn"
-        ],
-        "skipFallback": true,
-        "tag": "domestic-dns"
-      }
+      "localhost"
     ],
+    "queryStrategy": "UseIP",
     "tag": "dns-module"
   },
   "inbounds": [
     {
+      "tag": "socks-in",
       "listen": "127.0.0.1",
       "port": 10808,
       "protocol": "socks",
@@ -63,33 +40,37 @@
         "userLevel": 8
       },
       "sniffing": {
+        "enabled": true,
         "destOverride": [
           "http",
-          "tls"
+          "tls",
+          "quic"
         ],
-        "enabled": true,
-        "routeOnly": false
+        "routeOnly": true
+      }
+    },
+    {
+      "tag": "http-in",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {
+        "userLevel": 8
       },
-      "tag": "socks"
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "routeOnly": true
+      }
     }
   ],
-  "log": {
-    "loglevel": "warning"
-  },
-  "observatory": {
-    "enableConcurrency": true,
-    "probeInterval": "3m",
-    "probeUrl": "https://www.gstatic.com/generate_204",
-    "subjectSelector": [
-      "proxy-"
-    ]
-  },
   "outbounds": [
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
+      "tag": "proxy-001-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -98,9 +79,9 @@
             "port": 443,
             "users": [
               {
-                "encryption": "none",
                 "id": "00000000-0000-0000-0000-000000000000",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -108,66 +89,41 @@
       },
       "streamSettings": {
         "network": "tcp"
-      },
-      "tag": "proxy-1"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
+      "tag": "proxy-002-trojan",
+      "protocol": "trojan",
       "settings": {
-        "vnext": [
+        "servers": [
           {
-            "address": "127.0.0.1",
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
             "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "00000000-0000-0000-0000-000000000000",
-                "level": 8
-              }
-            ]
+            "password": "GkZxPEPXdb5Djm"
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-2"
-    },
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "127.0.0.1",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "00000000-0000-0000-0000-000000000000",
-                "level": 8
-              }
-            ]
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
           }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp"
-      },
-      "tag": "proxy-3"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
-      },
+      "tag": "proxy-003-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -176,9 +132,9 @@
             "port": 443,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -187,29 +143,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-4"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-004-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+            "port": 8443,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-005-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -218,9 +200,9 @@
             "port": 8443,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -229,29 +211,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-5"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-006-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+            "port": 2053,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-007-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -260,9 +268,9 @@
             "port": 2053,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -271,29 +279,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-6"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-008-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+            "port": 2083,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-009-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -302,9 +336,9 @@
             "port": 2083,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -313,29 +347,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-7"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-010-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+            "port": 2087,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-011-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -344,9 +404,9 @@
             "port": 2087,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -355,29 +415,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-8"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-012-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+            "port": 2096,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-013-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -386,9 +472,9 @@
             "port": 2096,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -397,29 +483,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-9"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-014-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 443,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-015-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -428,9 +540,9 @@
             "port": 443,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -439,29 +551,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-10"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-016-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 8443,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-017-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -470,9 +608,9 @@
             "port": 8443,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -481,29 +619,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-11"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-018-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 2053,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-019-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -512,9 +676,9 @@
             "port": 2053,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -523,29 +687,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-12"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-020-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 2083,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-021-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -554,9 +744,9 @@
             "port": 2083,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -565,29 +755,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-13"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-022-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 2087,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-023-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -596,9 +812,9 @@
             "port": 2087,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -607,29 +823,55 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-14"
+      }
     },
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false
+      "tag": "proxy-024-trojan",
+      "protocol": "trojan",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 2096,
+            "password": "GkZxPEPXdb5Djm"
+          }
+        ]
       },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "proxy-025-vless",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -638,9 +880,9 @@
             "port": 2096,
             "users": [
               {
-                "encryption": "none",
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8
+                "level": 8,
+                "encryption": "none"
               }
             ]
           }
@@ -649,131 +891,108 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
+          "path": "/?ed=2048",
           "headers": {
             "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          },
-          "path": "/?ed=2048"
+          }
         },
         "security": "tls",
         "tlsSettings": {
-          "allowInsecure": false,
-          "show": false,
           "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
           "fingerprint": "chrome",
+          "allowInsecure": false,
           "alpn": [
             "http/1.1"
           ]
         }
-      },
-      "tag": "proxy-15"
+      }
     },
     {
+      "tag": "direct",
       "protocol": "freedom",
       "settings": {
         "domainStrategy": "UseIP"
-      },
-      "tag": "direct"
+      }
     },
     {
+      "tag": "block",
       "protocol": "blackhole",
       "settings": {
         "response": {
           "type": "http"
         }
-      },
-      "tag": "block"
+      }
     }
   ],
-  "policy": {
-    "levels": {
-      "8": {
-        "connIdle": 300,
-        "downlinkOnly": 1,
-        "handshake": 4,
-        "uplinkOnly": 1
-      }
-    },
-    "system": {
-      "statsOutboundDownlink": true,
-      "statsOutboundUplink": true
+  "burstObservatory": {
+    "subjectSelector": [
+      "proxy-"
+    ],
+    "pingConfig": {
+      "destination": "https://www.gstatic.com/generate_204",
+      "interval": "30s",
+      "sampling": 2,
+      "timeout": "5s"
     }
   },
-  "remarks": "javidsub Intelligent Selection",
   "routing": {
+    "domainStrategy": "IPIfNonMatch",
     "balancers": [
       {
+        "tag": "proxy-round",
         "selector": [
           "proxy-"
         ],
+        "fallbackTag": "proxy-001-vless",
         "strategy": {
           "type": "leastPing"
-        },
-        "tag": "proxy-round"
+        }
       }
     ],
-    "domainStrategy": "AsIs",
     "rules": [
       {
-        "network": "udp",
-        "outboundTag": "block",
-        "port": "443",
-        "type": "field"
-      },
-      {
-        "balancerTag": "proxy-round",
-        "domain": [
-          "geosite:google"
-        ],
-        "type": "field"
-      },
-      {
-        "ip": [
-          "geoip:private"
-        ],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "domain": [
-          "geosite:private"
-        ],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "ip": [
-          "geoip:cn"
-        ],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "domain": [
-          "geosite:cn"
-        ],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "inboundTag": [
-          "domestic-dns"
-        ],
-        "outboundTag": "direct",
-        "type": "field"
-      },
-      {
-        "balancerTag": "proxy-round",
+        "type": "field",
         "inboundTag": [
           "dns-module"
         ],
-        "type": "field"
+        "balancerTag": "proxy-round"
       },
       {
-        "balancerTag": "proxy-round",
+        "type": "field",
+        "ip": [
+          "geoip:private",
+          "geoip:ir"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
+        "domain": [
+          "geosite:private",
+          "geosite:ir"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "type": "field",
         "network": "tcp,udp",
-        "type": "field"
+        "balancerTag": "proxy-round"
       }
     ]
+  },
+  "policy": {
+    "levels": {
+      "8": {
+        "handshake": 4,
+        "connIdle": 300,
+        "uplinkOnly": 1,
+        "downlinkOnly": 1
+      }
+    },
+    "system": {
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+    }
   },
   "stats": {}
 }
