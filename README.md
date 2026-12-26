@@ -17,12 +17,18 @@
 | فایل | کاربرد |
 |---|---|
 | `javidsub` | فهرست کامل همهٔ پروتکل‌ها، متن ساده، هر لینک یک خط. برای v2rayNG، Streisand، Hiddify، sing-box و مشابه |
-| `final_sub.txt` | پیکربندی کامل **Xray** (JSON) با انتخاب خودکار کم‌تأخیرترین گره |
+| `final_sub.txt` | اشتراک استاندارد **Base64** همهٔ پروتکل‌ها؛ برای v2rayNG و MahsaNG و مشابه (به‌عنوان Subscription اضافه کنید) |
+| `json_configs/final_xray.json` | پیکربندی کامل **Xray** (JSON) با انتخاب خودکار کم‌تأخیرترین گره؛ برای Custom Config |
 | `json_configs/configs_N.json` | همان فهرست کامل در بسته‌های ۱۰۰۰تایی |
 | `json_configs/all_configs_b64.txt` | نسخهٔ Base64 فهرست کامل، برای برنامه‌هایی که اشتراک Base64 می‌خواهند |
 | `json_configs/stats.json` | آمار تعداد هر پروتکل و زمان تولید |
 
-### final_sub.txt چطور تقویت شده؟
+### final_sub.txt و final_xray.json
+
+`final_sub.txt` با همان نام قبلی، اشتراک Base64 استاندارد است؛ چون
+v2rayNG و MahsaNG اشتراک را همین‌طور می‌خوانند و JSON کامل Xray را
+به‌عنوان ساب وصل نمی‌کنند. نسخهٔ JSON برای استفاده به‌عنوان Custom
+Config در `json_configs/final_xray.json` است و این‌طور تقویت شده:
 
 - outbound همهٔ پروتکل‌های سازگار با Xray داخلش است: VLESS, VMess, Trojan,
   Shadowsocks, SOCKS, HTTP, WireGuard و Hysteria2 (با transportهای
@@ -30,13 +36,13 @@
 - پروتکل‌هایی که Xray ندارد (TUIC, SSR, AnyTLS, Naive و Hysteria2 دارای
   obfs یا port-hopping) در `javidsub` می‌مانند تا در برنامه‌های
   sing-box/Hiddify استفاده شوند؛ از خروجی حذف نمی‌شوند.
-- انتخاب خودکار با `burstObservatory` + balancer از نوع `leastPing`:
+- انتخاب خودکار با `observatory` + balancer از نوع `leastPing`:
   گره‌ها دوره‌ای تست می‌شوند و ترافیک روی کم‌تأخیرترین گره سالم می‌رود؛
   اگر هیچ تستی هنوز جواب نداده باشد، اولین گره مسیر جایگزین است.
-- حداکثر ۳۰۰ گره در `final_sub.txt` می‌آید (با متغیر `MAX_FINAL_NODES`
+- حداکثر ۳۰۰ گره در `final_xray.json` می‌آید (با متغیر `MAX_FINAL_NODES`
   قابل تغییر) تا تست دوره‌ای سبک بماند؛ چون چیدمان یکی‌درمیان است، ترکیب
   پروتکلی متعادل می‌ماند. فهرست کامل همیشه در `javidsub` است.
-- سایت‌های ایرانی و شبکهٔ خصوصی مستقیم می‌روند (`geoip:ir`/`geosite:ir`)،
+- شبکهٔ خصوصی مستقیم می‌رود (عمداً دستهٔ geo کشور خاصی نیست تا نبودنش در فایل geo برنامه کل کانفیگ را خراب نکند)،
   DNS از مسیر پروکسی است تا نشت DNS نداشته باشیم، و هر دو ورودی SOCKS
   (10808) و HTTP (10809) فعال‌اند.
 
@@ -73,5 +79,5 @@ python -m unittest discover -s tests -v
 ```
 
 تست‌ها آفلاین‌اند و همهٔ پروتکل‌ها، استخراج از Base64، حذف تکراری و ساخت
-`final_sub.txt` را پوشش می‌دهند. فقط Python 3.10+ لازم است و وابستگی
+`final_sub.txt` و `final_xray.json` را پوشش می‌دهند. فقط Python 3.10+ لازم است و وابستگی
 دیگری نصب نمی‌شود.

@@ -115,7 +115,7 @@ class FinalJsonTests(unittest.TestCase):
                          "hysteria", "wireguard", "socks"]:
             self.assertIn(expected, protocols)
         self.assertEqual(count, len(LINKS) - 3)
-        self.assertIn("burstObservatory", final)
+        self.assertIn("observatory", final)
         balancer = final["routing"]["balancers"][0]
         self.assertEqual(balancer["strategy"]["type"], "leastPing")
         self.assertTrue(balancer["fallbackTag"].startswith("proxy-"))
@@ -130,7 +130,17 @@ class FinalJsonTests(unittest.TestCase):
             with open(os.path.join(tmp, "javidsub")) as fh:
                 self.assertEqual(len(fh.read().strip().splitlines()),
                                  len(LINKS))
+            # final_sub.txt اشتراک Base64 است، نه JSON؛ v2rayNG و
+            # MahsaNG همین قالب را به‌عنوان Subscription می‌خوانند.
             with open(os.path.join(tmp, "final_sub.txt")) as fh:
+                final_sub = base64.b64decode(fh.read()).decode()
+            self.assertEqual(len(final_sub.strip().splitlines()),
+                             len(LINKS))
+            self.assertIn("trojan://", final_sub)
+            self.assertIn("tuic://", final_sub)
+            self.assertNotIn(" ", final_sub)  # فاصله در لینک‌ها نباشد
+            with open(os.path.join(
+                    tmp, "json_configs", "final_xray.json")) as fh:
                 json.load(fh)  # JSON معتبر
             with open(os.path.join(
                     tmp, "json_configs", "all_configs_b64.txt")) as fh:

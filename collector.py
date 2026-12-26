@@ -9,12 +9,13 @@
 - ``json_configs/all_configs_b64.txt``: نسخهٔ Base64 فهرست کامل، برای
   برنامه‌هایی که اشتراک Base64 می‌خواهند.
 - ``json_configs/stats.json``: آمار تعداد هر پروتکل (بدون آدرس منبع‌ها).
-- ``final_sub.txt``: پیکربندی کامل Xray (JSON) با outbound همهٔ پروتکل‌هایی
-  که Xray پشتیبانی می‌کند (VLESS, VMess, Trojan, Shadowsocks, SOCKS, HTTP,
-  WireGuard, Hysteria2) + انتخاب خودکار کم‌تأخیرترین گره (burstObservatory
-  + balancer). پروتکل‌هایی که Xray ندارد (TUIC, SSR, AnyTLS, Naive) در
-  فهرست خام ``javidsub`` می‌مانند تا در برنامه‌های sing-box/Hiddify و
-  مشابه استفاده شوند.
+- ``final_sub.txt``: اشتراک استاندارد Base64 از همهٔ پروتکل‌ها؛ همان
+  قالبی که v2rayNG و MahsaNG و برنامه‌های مشابه به‌عنوان Subscription
+  می‌خوانند. (JSON کامل Xray اشتراک نیست و این برنامه‌ها آن را به‌عنوان
+  ساب وصل نمی‌کنند.)
+- ``json_configs/final_xray.json``: پیکربندی کامل Xray (JSON) با outbound
+  پروتکل‌های سازگار با Xray و انتخاب خودکار کم‌تأخیرترین گره، برای
+  استفاده به‌عنوان Custom Config.
 
 اگر هیچ کانفیگی پیدا نشود یا همهٔ منبع‌ها شکست بخورند، برنامه با کد خطای
 غیرصفر تمام می‌شود و فایل‌های قبلی دست‌نخورده می‌مانند.
@@ -467,7 +468,7 @@ def rename_configs(configs: list[Config]) -> None:
                 json.dumps(data, ensure_ascii=False, separators=(",", ":")))
         else:
             base, _ = _split_remark(cfg.link)
-            cfg.link = f"{base}#{quote(label, safe='| ')}"
+            cfg.link = f"{base}#{quote(label, safe='|')}"
         cfg.remark = label
 
 
@@ -775,7 +776,7 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
 
 
 # ---------------------------------------------------------------------------
-# ساخت final_sub.txt (پیکربندی کامل Xray)
+# ساخت پیکربندی کامل Xray (json_configs/final_xray.json)
 # ---------------------------------------------------------------------------
 
 def generate_final_json(configs: list[Config], max_nodes: int = 300,
@@ -784,7 +785,7 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
 
     چون کانفیگ‌ها یکی‌درمیان از پروتکل‌ها چیده شده‌اند، سقف ``max_nodes``
     هم ترکیب پروتکلی متعادلی نگه می‌دارد و هم سربار تست دوره‌ای گره‌ها
-    (burstObservatory) را محدود می‌کند. فهرست کامل در ``javidsub`` است.
+    (observatory) را محدود می‌کند. فهرست کامل در ``javidsub`` است.
     """
     outbounds: list[dict] = []
     for cfg in configs:
@@ -846,14 +847,14 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
             {"tag": "block", "protocol": "blackhole",
              "settings": {"response": {"type": "http"}}},
         ],
-        "burstObservatory": {
+        # observatory کلاسیک، نه burstObservatory: هستهٔ داخل v2rayNG و
+        # MahsaNG در نسخه‌های مختلف هر دو را پشتیبانی نمی‌کند و یک فیلد
+        # ناشناخته می‌تواند کل کانفیگ را از کار بیندازد.
+        "observatory": {
             "subjectSelector": ["proxy-"],
-            "pingConfig": {
-                "destination": "https://www.gstatic.com/generate_204",
-                "interval": f"{probe_interval}s",
-                "sampling": 2,
-                "timeout": "5s",
-            },
+            "probeUrl": "https://www.gstatic.com/generate_204",
+            "probeInterval": f"{probe_interval}s",
+            "enableConcurrency": True,
         },
         "routing": {
             "domainStrategy": "IPIfNonMatch",
@@ -867,11 +868,12 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
                 # DNS داخلی از مسیر پروکسی (جلوگیری از نشت DNS)
                 {"type": "field", "inboundTag": ["dns-module"],
                  "balancerTag": "proxy-round"},
-                # شبکهٔ خصوصی و سایت‌های ایرانی مستقیم (سریع‌تر)
-                {"type": "field", "ip": ["geoip:private", "geoip:ir"],
+                # شبکهٔ خصوصی مستقیم. عمداً geoip/geosite کشور خاصی
+                # نیست: اگر فایل geo داخل برنامه آن دسته را نداشته
+                # باشد، کل کانفیگ لود نمی‌شود.
+                {"type": "field", "ip": ["geoip:private"],
                  "outboundTag": "direct"},
-                {"type": "field",
-                 "domain": ["geosite:private", "geosite:ir"],
+                {"type": "field", "domain": ["geosite:private"],
                  "outboundTag": "direct"},
                 # بقیه از کم‌تأخیرترین گره
                 {"type": "field", "network": "tcp,udp",
@@ -902,8 +904,8 @@ def _atomic_write(path: str, content: str) -> None:
 
 def write_outputs(configs: list[Config], stats: dict,
                   max_nodes: int = 300, base_dir: str = ".") -> dict:
-    # اول final_sub را بساز؛ اگر هیچ گره قابل‌تبدیلی نبود، هیچ فایلی
-    # جایگزین نمی‌شود.
+    # اول پیکربندی Xray را بساز؛ اگر هیچ گره قابل‌تبدیلی نبود، هیچ
+    # فایلی جایگزین نمی‌شود.
     final_json, xray_count = generate_final_json(configs, max_nodes, stats)
     if xray_count == 0:
         raise RuntimeError(
@@ -934,12 +936,16 @@ def write_outputs(configs: list[Config], stats: dict,
     _atomic_write(os.path.join(chunk_dir, "all_configs_b64.txt"),
                   b64_encode_text(raw_text) + "\n")
 
+    # final_sub.txt با همان نام قبلی، ولی اشتراک Base64 استاندارد:
+    # قالبی که v2rayNG/MahsaNG به‌عنوان Subscription می‌خوانند.
     _atomic_write(os.path.join(base_dir, "final_sub.txt"),
+                  b64_encode_text(raw_text) + "\n")
+    _atomic_write(os.path.join(chunk_dir, "final_xray.json"),
                   json.dumps(final_json, ensure_ascii=False, indent=2) + "\n")
 
     full_stats = dict(stats)
     full_stats.update({
-        "xray_nodes_in_final_sub": xray_count,
+        "xray_nodes_in_final_xray": xray_count,
         "generated_at_utc": datetime.now(timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"),
     })
@@ -982,9 +988,10 @@ def main() -> int:
     except Exception as exc:
         logger.error("Writing outputs failed: %s", exc)
         return 1
-    logger.info("final_sub.txt: %d Xray nodes (cap %d); javidsub: %d links",
-                full_stats["xray_nodes_in_final_sub"], max_nodes,
-                stats["total"])
+    logger.info("final_sub.txt: base64 subscription, %d links; "
+                "final_xray.json: %d Xray nodes (cap %d)",
+                stats["total"], full_stats["xray_nodes_in_final_xray"],
+                max_nodes)
     return 0
 
 
