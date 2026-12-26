@@ -94,12 +94,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sof.edgeptr.org",
-            "port": 443,
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -107,14 +107,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/jWpGviNv8bS8725AFR?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-1"
@@ -128,12 +136,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "nbg.edgeptr.org",
-            "port": 443,
+            "address": "creativecommons.org",
+            "port": 2083,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -141,14 +149,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/sziQmGyasAics5YlJx?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-2"
@@ -162,12 +178,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "fra.edgeptr.org",
-            "port": 443,
+            "address": "sky.rethinkdns.com",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -175,14 +191,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/8jVo3rqqA4khxuvpYm?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-3"
@@ -196,12 +220,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sto.edgeptr.org",
-            "port": 443,
+            "address": "www.speedtest.net",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -209,14 +233,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/057HFIYJv1ANZRPdXM?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-4"
@@ -230,12 +262,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "172.238.237.124",
-            "port": 443,
+            "address": "cloudflare.dev",
+            "port": 2083,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -243,14 +275,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/ewE1D7o2ROP9gOji9S?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-5"
@@ -264,12 +304,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "lon.edgeptr.org",
-            "port": 443,
+            "address": "singapore.com",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -277,14 +317,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/IQ6IkCjjntSdNM6AAM?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-6"
@@ -298,12 +346,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 443,
+            "address": "go.inmobi.com",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -314,15 +362,15 @@
         "network": "ws",
         "wsSettings": {
           "headers": {
-            "Host": "cdn-ams.edgeptr.org"
+            "Host": "moonlight.mahdijavid370.workers.dev"
           },
-          "path": "/"
+          "path": "/t6fXEuv8vnZhrLcU8b?ed=2560"
         },
         "security": "tls",
         "tlsSettings": {
           "allowInsecure": false,
           "show": false,
-          "serverName": "cdn-ams.edgeptr.org",
+          "serverName": "moonlight.mahdijavid370.workers.dev",
           "fingerprint": "chrome",
           "alpn": [
             "http/1.1"
@@ -340,12 +388,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 8080,
+            "address": "www.visa.com",
+            "port": 2083,
             "users": [
               {
                 "encryption": "none",
-                "id": "f362f2ba-3863-40c5-adca-d50e911e00c2",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -355,8 +403,20 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
-          "headers": {},
-          "path": "/"
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/a0lzHpnoQuyfKBvToA?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-8"
@@ -370,12 +430,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sof.edgeptr.org",
-            "port": 443,
+            "address": "www.wto.org",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -383,14 +443,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/iucauQ0HGMUhx2dWs0?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-9"
@@ -404,12 +472,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "nbg.edgeptr.org",
-            "port": 443,
+            "address": "www.kimi.ai",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -417,14 +485,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/TFwM3IP5rFvSQ8i7ux?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-10"
@@ -438,12 +514,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "fra.edgeptr.org",
-            "port": 443,
+            "address": "chatgpt.com",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -451,14 +527,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/kzy8owPaLeBcPZ5Qak?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-11"
@@ -472,12 +556,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sto.edgeptr.org",
-            "port": 443,
+            "address": "medium.com",
+            "port": 8443,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -485,14 +569,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/iO2Uu2ntGux07k8mtu?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-12"
@@ -506,12 +598,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "172.238.237.124",
-            "port": 443,
+            "address": "lb.nscl.ir",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -519,14 +611,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/3CwoQQOhZdNVum7Dlm?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-13"
@@ -540,12 +640,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "lon.edgeptr.org",
-            "port": 443,
+            "address": "nodejs.org",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -553,14 +653,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/QWTh6uzfUAWjZaohTi?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-14"
@@ -574,12 +682,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 443,
+            "address": "linkerd.io",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -590,15 +698,15 @@
         "network": "ws",
         "wsSettings": {
           "headers": {
-            "Host": "cdn-ams.edgeptr.org"
+            "Host": "moonlight.mahdijavid370.workers.dev"
           },
-          "path": "/"
+          "path": "/neQZD6DcXEzIjpNYdB?ed=2560"
         },
         "security": "tls",
         "tlsSettings": {
           "allowInsecure": false,
           "show": false,
-          "serverName": "cdn-ams.edgeptr.org",
+          "serverName": "moonlight.mahdijavid370.workers.dev",
           "fingerprint": "chrome",
           "alpn": [
             "http/1.1"
@@ -616,12 +724,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 8080,
+            "address": "harbor.io",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "c447c81c-5857-4bcd-bc8c-de3b16216f9b",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -631,8 +739,20 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
-          "headers": {},
-          "path": "/"
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/0bVaUCufvBgxXmmft1?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-16"
@@ -646,12 +766,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sof.edgeptr.org",
-            "port": 443,
+            "address": "npmjs.com",
+            "port": 8443,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -659,14 +779,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/l3g77oOMqp17I5Qq6h?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-17"
@@ -680,12 +808,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "nbg.edgeptr.org",
-            "port": 443,
+            "address": "csgo.com",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -693,14 +821,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/IAz5RoW2fHhe6Zto84?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-18"
@@ -714,12 +850,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "fra.edgeptr.org",
-            "port": 443,
+            "address": "fbi.gov",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -727,14 +863,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/JgmvxT7ATL6rbcSLtT?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-19"
@@ -748,12 +892,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sto.edgeptr.org",
-            "port": 443,
+            "address": "ip.sb",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -761,14 +905,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/2bS77j7AO7PscycDuJ?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-20"
@@ -782,12 +934,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "172.238.237.124",
-            "port": 443,
+            "address": "time.is",
+            "port": 2083,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -795,14 +947,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/YBBeWRslz3urFZ8Gqk?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-21"
@@ -816,12 +976,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "lon.edgeptr.org",
-            "port": 443,
+            "address": "icook.hk",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -829,14 +989,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/SV3kYbGmo6eLpwtJYS?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-22"
@@ -850,12 +1018,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 443,
+            "address": "unpkg.com",
+            "port": 8443,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -866,15 +1034,15 @@
         "network": "ws",
         "wsSettings": {
           "headers": {
-            "Host": "cdn-ams.edgeptr.org"
+            "Host": "moonlight.mahdijavid370.workers.dev"
           },
-          "path": "/"
+          "path": "/aZrSFTXc1dx9ZVAwHs?ed=2560"
         },
         "security": "tls",
         "tlsSettings": {
           "allowInsecure": false,
           "show": false,
-          "serverName": "cdn-ams.edgeptr.org",
+          "serverName": "moonlight.mahdijavid370.workers.dev",
           "fingerprint": "chrome",
           "alpn": [
             "http/1.1"
@@ -892,12 +1060,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 8080,
+            "address": "mfa.gov.ua",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "61caa1a2-3a26-4e06-8c6d-d4e729831082",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -907,8 +1075,20 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
-          "headers": {},
-          "path": "/"
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/KhCf2VX2pvSA2cK6Bg?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-24"
@@ -922,12 +1102,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sof.edgeptr.org",
-            "port": 443,
+            "address": "codepen.io",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -935,14 +1115,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/IyLIko0RG0mJO8g2a1?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-25"
@@ -956,12 +1144,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "nbg.edgeptr.org",
-            "port": 443,
+            "address": "jsdelivr.com",
+            "port": 2083,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -969,14 +1157,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/4KIMs75qwpok49T9lq?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-26"
@@ -990,12 +1186,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "fra.edgeptr.org",
+            "address": "www.ox.ac.uk",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1003,14 +1199,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/aQ1IasAUwMWgbJQqtE?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-27"
@@ -1024,12 +1228,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "sto.edgeptr.org",
-            "port": 443,
+            "address": "store.ubi.com",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1037,14 +1241,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/ETZwtkmOC7bXzPc88L?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-28"
@@ -1058,12 +1270,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "172.238.237.124",
-            "port": 443,
+            "address": "www.cdnjs.com",
+            "port": 2087,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1071,14 +1283,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/bDmQdNcGZ7mMhXigNc?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "EtKRG8sxUJsdy-KwUOtYUNJnSn5VMx2sfKvvdpzg2X0",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "www.lovelive-anime.jp",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-29"
@@ -1092,12 +1312,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "lon.edgeptr.org",
-            "port": 443,
+            "address": "auth.vercel.com",
+            "port": 2096,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1105,14 +1325,22 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/LzX3Z16yX4atvCIUE9?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
           "show": false,
-          "publicKey": "NgeK43tvGe6YZNEdr4HL-CdimEA59KNFtu1nCNh8LFE",
-          "shortId": "f0eb800bd980b00b",
-          "serverName": "ajax.aspnetcdn.com",
-          "fingerprint": "chrome"
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-30"
@@ -1126,12 +1354,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 443,
+            "address": "www.udacity.com",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1142,15 +1370,15 @@
         "network": "ws",
         "wsSettings": {
           "headers": {
-            "Host": "cdn-ams.edgeptr.org"
+            "Host": "moonlight.mahdijavid370.workers.dev"
           },
-          "path": "/"
+          "path": "/KtTVhBtrYE8dHWK2AD?ed=2560"
         },
         "security": "tls",
         "tlsSettings": {
           "allowInsecure": false,
           "show": false,
-          "serverName": "cdn-ams.edgeptr.org",
+          "serverName": "moonlight.mahdijavid370.workers.dev",
           "fingerprint": "chrome",
           "alpn": [
             "http/1.1"
@@ -1168,12 +1396,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "cdn-ams.edgeptr.org",
-            "port": 8080,
+            "address": "www.gitbook.com",
+            "port": 2053,
             "users": [
               {
                 "encryption": "none",
-                "id": "c7952283-4fe2-4ace-b604-bd06a7906bfa",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
                 "level": 8
               }
             ]
@@ -1183,11 +1411,1505 @@
       "streamSettings": {
         "network": "ws",
         "wsSettings": {
-          "headers": {},
-          "path": "/"
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/jkD4r2gndSWFNIzMh9?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
         }
       },
       "tag": "proxy-32"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.ipaddress.my",
+            "port": 2083,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/s3MqqaE9kvGHzbA7s5?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-33"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn.jsdelivr.net",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/LP1XtfwCrdyhPRE2l8?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-34"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.glassdoor.com",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/dypol2rK6IFrKoq9yA?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-35"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "www.ipchicken.com",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/lNvVqrVaardbc9rftt?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-36"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "static.cloudflareinsights.com",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/DsXo5RpkCr0Y6LWoH6?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-37"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "162.159.243.163",
+            "port": 2087,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/wyr3tmzxlUUMbRmB8V?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-38"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "141.101.115.190",
+            "port": 2096,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/Gn6odrSmyjSGrsSYTL?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-39"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "172.67.69.215",
+            "port": 2083,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/e64IUfJ4okM0Ihwcm3?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-40"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "188.114.99.146",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/c45uQ7jPeVhtuK8vLt?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-41"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "8.6.112.54",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/xxhFZGN7X7WoRvXYCj?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-42"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "188.114.96.185",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/oBldIeVjS2UI8xRDWq?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-43"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "104.18.79.244",
+            "port": 2083,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/YqS00ucbgW1wX4YwLF?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-44"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "162.159.46.16",
+            "port": 2096,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/UPgbBnkHh25SuqZVVg?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-45"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "172.64.146.130",
+            "port": 2087,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/57GSVOZwGPAT4U3pkZ?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-46"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "141.101.115.10",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/Md4uJ5tKnrNelv8vEP?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-47"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "8.6.112.35",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/c1En3e9aiKBsApISXE?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-48"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "162.159.243.40",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/E1oUVOVEcOjuMGwRLf?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-49"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "104.16.0.60",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/nNtUmoWU3ICVT16hQY?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-50"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "141.101.115.54",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/GO2rwFOR4EvkzYzbnN?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-51"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "188.114.97.13",
+            "port": 2096,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/f60BzhJwNc41mkp9Pp?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-52"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "104.17.222.154",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/0AJnaQ0B4ybh7UgBzS?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-53"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "162.159.243.188",
+            "port": 2096,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/niuU4lqVbcJVhIHS0j?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-54"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "104.20.29.135",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/0JK1wpK0XQLPHIy61c?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-55"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "190.93.247.158",
+            "port": 2087,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/rgsBedVLMIXjABTxEY?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-56"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "172.67.158.68",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/emIEFhVYMg17hYeIMG?ed=2560"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-57"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/ThdZIieNRTlkSR7ARE?ed=2560&nat64=on"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-58"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2083,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/YuaYuDRaqUGoDiBhSX?ed=2560&proxyip=89.144.8.2:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-59"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2083,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/YbX5GftBKOVJlgIn3S?ed=2560&proxyip=3.29.240.49:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-60"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/uHhYXqLcWl6fcdOaiT?ed=2560&proxyip=130.94.1.177:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-61"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/6ge5mzuhKuXuYWaDi8?ed=2560&proxyip=31.57.13.71:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-62"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/R0aPHPoQgsWDkiqMw2?ed=2560&proxyip=5.187.7.220:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-63"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2053,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/qCBlNqB3QnqzIdQNyX?ed=2560&proxyip=8.209.83.19:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-64"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2082,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/iTcVNPOMsjQAvsGyPT?ed=2048&proxyip=43.131.1.244:443"
+        }
+      },
+      "tag": "proxy-65"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 80,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/6zBCBT1Fqebowx6PRZ?ed=2048&proxyip=45.136.5.132:443"
+        }
+      },
+      "tag": "proxy-66"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 8443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/8GhlRxwtfx1PXg9LCd?ed=2560&proxyip=5.180.32.101:443"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "show": false,
+          "serverName": "moonlight.mahdijavid370.workers.dev",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      },
+      "tag": "proxy-67"
+    },
+    {
+      "mux": {
+        "concurrency": -1,
+        "enabled": false
+      },
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "moonlight.mahdijavid370.workers.dev",
+            "port": 2086,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "a35c68cb-efae-45b9-8b90-8243eac4bf32",
+                "level": 8
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "headers": {
+            "Host": "moonlight.mahdijavid370.workers.dev"
+          },
+          "path": "/qP4WGHKAomhXORMiFq?ed=2048&proxyip=89.45.45.144:443"
+        }
+      },
+      "tag": "proxy-68"
     },
     {
       "protocol": "freedom",
