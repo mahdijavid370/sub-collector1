@@ -69,7 +69,10 @@ class ParseTests(unittest.TestCase):
                     "trojan://@x.com:443",
                     "ss://@@@",
                     "unknown://a@b.com:443",
-                    "https://example.com/page"]:
+                    "https://example.com/page",
+                    # کانفیگ نمایشی پنل: localhost با UUID صفر
+                    "vless://00000000-0000-0000-0000-000000000000"
+                    "@127.0.0.1:443?encryption=none&type=tcp#fake"]:
             self.assertIsNone(collector.parse_config(bad), bad)
 
     def test_extract_from_base64_and_text(self):

@@ -26,6 +26,7 @@ from __future__ import annotations
 import base64
 import collections
 import gzip
+import ipaddress
 import json
 import logging
 import os
@@ -201,6 +202,17 @@ def _valid_host_port(host: Optional[str], port: Optional[int],
     host = host.strip().strip("[]").lower()
     if not host or " " in host:
         return None
+    # کانفیگ‌های نمایشی/جعلی پنل‌ها (مثل 127.0.0.1) هیچ‌وقت وصل
+    # نمی‌شوند و فقط ارور می‌دهند؛ از خروجی حذفشان کن.
+    if host in ("localhost", "example.com", "example.org", "example.net"):
+        return None
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_unspecified \
+                or ip.is_reserved or ip.is_link_local:
+            return None
+    except ValueError:
+        pass
     if port is None:
         port = DEFAULT_PORTS.get(protocol)
         if port is None:
@@ -283,7 +295,8 @@ def _parse_url_config(protocol: str, base: str,
     params = _params(parsed.query)
 
     # اعتبارسنجی اختصاصی هر پروتکل
-    if protocol == "vless" and not _UUID_RE.match(user):
+    if protocol == "vless" and (not _UUID_RE.match(user)
+                                or set(user.replace("-", "")) == {"0"}):
         return None
     if protocol == "trojan" and not user:
         return None
