@@ -3,13 +3,13 @@
   "sources_ok": 1,
   "sources_failed": 0,
   "raw_links": 27,
-  "invalid_links": 0,
-  "duplicates_removed": 2,
-  "total": 25,
+  "invalid_links": 3,
+  "duplicates_removed": 0,
+  "total": 24,
   "by_protocol": {
     "trojan": 12,
-    "vless": 13
+    "vless": 12
   },
-  "xray_nodes_in_final_xray": 25,
-  "generated_at_utc": "2026-12-26T18:56:35Z"
+  "xray_nodes_in_final_xray": 24,
+  "generated_at_utc": "2026-12-26T19:01:16Z"
 }

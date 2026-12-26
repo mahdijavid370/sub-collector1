@@ -1,5 +1,5 @@
 {
-  "remarks": "javidsub | 25 nodes in Xray | all: trojan:12, vless:13",
+  "remarks": "javidsub | 24 nodes in Xray | all: trojan:12, vless:12",
   "log": {
     "loglevel": "warning"
   },
@@ -75,11 +75,11 @@
       "settings": {
         "vnext": [
           {
-            "address": "127.0.0.1",
+            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
             "port": 443,
             "users": [
               {
-                "id": "00000000-0000-0000-0000-000000000000",
+                "id": "c79d4920-15ff-4911-8997-e191e5a502df",
                 "level": 8,
                 "encryption": "none"
               }
@@ -88,7 +88,22 @@
         ]
       },
       "streamSettings": {
-        "network": "tcp"
+        "network": "ws",
+        "wsSettings": {
+          "path": "/?ed=2048",
+          "headers": {
+            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
+          }
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
+          "fingerprint": "chrome",
+          "allowInsecure": false,
+          "alpn": [
+            "http/1.1"
+          ]
+        }
       }
     },
     {
@@ -129,7 +144,7 @@
         "vnext": [
           {
             "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 443,
+            "port": 8443,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -197,7 +212,7 @@
         "vnext": [
           {
             "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 8443,
+            "port": 2053,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -265,7 +280,7 @@
         "vnext": [
           {
             "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 2053,
+            "port": 2083,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -333,7 +348,7 @@
         "vnext": [
           {
             "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 2083,
+            "port": 2087,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -401,7 +416,7 @@
         "vnext": [
           {
             "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 2087,
+            "port": 2096,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -468,8 +483,8 @@
       "settings": {
         "vnext": [
           {
-            "address": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-            "port": 2096,
+            "address": "www.speedtest.net",
+            "port": 443,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -537,7 +552,7 @@
         "vnext": [
           {
             "address": "www.speedtest.net",
-            "port": 443,
+            "port": 8443,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -605,7 +620,7 @@
         "vnext": [
           {
             "address": "www.speedtest.net",
-            "port": 8443,
+            "port": 2053,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -673,7 +688,7 @@
         "vnext": [
           {
             "address": "www.speedtest.net",
-            "port": 2053,
+            "port": 2083,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -741,7 +756,7 @@
         "vnext": [
           {
             "address": "www.speedtest.net",
-            "port": 2083,
+            "port": 2087,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -809,7 +824,7 @@
         "vnext": [
           {
             "address": "www.speedtest.net",
-            "port": 2087,
+            "port": 2096,
             "users": [
               {
                 "id": "c79d4920-15ff-4911-8997-e191e5a502df",
@@ -848,43 +863,6 @@
             "address": "www.speedtest.net",
             "port": 2096,
             "password": "GkZxPEPXdb5Djm"
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "wsSettings": {
-          "path": "/?ed=2048",
-          "headers": {
-            "Host": "nightline-free-c0077d65d1ab.orenking370.workers.dev"
-          }
-        },
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "nightline-free-c0077d65d1ab.orenking370.workers.dev",
-          "fingerprint": "chrome",
-          "allowInsecure": false,
-          "alpn": [
-            "http/1.1"
-          ]
-        }
-      }
-    },
-    {
-      "tag": "proxy-025-vless",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "www.speedtest.net",
-            "port": 2096,
-            "users": [
-              {
-                "id": "c79d4920-15ff-4911-8997-e191e5a502df",
-                "level": 8,
-                "encryption": "none"
-              }
-            ]
           }
         ]
       },
