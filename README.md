@@ -17,18 +17,18 @@
 | فایل | کاربرد |
 |---|---|
 | `javidsub` | فهرست کامل همهٔ پروتکل‌ها، متن ساده، هر لینک یک خط. برای v2rayNG، Streisand، Hiddify، sing-box و مشابه |
-| `final_sub.txt` | اشتراک استاندارد **Base64** همهٔ پروتکل‌ها؛ برای v2rayNG و MahsaNG و مشابه (به‌عنوان Subscription اضافه کنید) |
-| `json_configs/final_xray.json` | پیکربندی کامل **Xray** (JSON) با انتخاب خودکار کم‌تأخیرترین گره؛ برای Custom Config |
+| `final_sub.txt` | **کانفیگ واحد JSON** با انتخاب خودکار کم‌تأخیرترین گره؛ بدون تست پینگ دستی |
+| `json_configs/final_xray.json` | کپی همان کانفیگ واحد JSON |
 | `json_configs/configs_N.json` | همان فهرست کامل در بسته‌های ۱۰۰۰تایی |
 | `json_configs/all_configs_b64.txt` | نسخهٔ Base64 فهرست کامل، برای برنامه‌هایی که اشتراک Base64 می‌خواهند |
 | `json_configs/stats.json` | آمار تعداد هر پروتکل و زمان تولید |
 
 ### final_sub.txt و final_xray.json
 
-`final_sub.txt` با همان نام قبلی، اشتراک Base64 استاندارد است؛ چون
-v2rayNG و MahsaNG اشتراک را همین‌طور می‌خوانند و JSON کامل Xray را
-به‌عنوان ساب وصل نمی‌کنند. نسخهٔ JSON برای استفاده به‌عنوان Custom
-Config در `json_configs/final_xray.json` است و این‌طور تقویت شده:
+`final_sub.txt` با همان نام قبلی، کانفیگ واحد JSON است: خودش گره‌ها را
+تست می‌کند و کم‌تأخیرترین را انتخاب می‌کند. outboundها با قالب تخت جدید
+Xray ساخته می‌شوند (قالب قدیمی `vnext`/`servers` در هسته‌های جدید حذف
+شده و کل کانفیگ را خراب می‌کرد) و این‌طور تقویت شده:
 
 - outbound همهٔ پروتکل‌های سازگار با Xray داخلش است: VLESS, VMess, Trojan,
   Shadowsocks, SOCKS, HTTP, WireGuard و Hysteria2 (با transportهای
@@ -39,7 +39,7 @@ Config در `json_configs/final_xray.json` است و این‌طور تقویت 
 - انتخاب خودکار با `observatory` + balancer از نوع `leastPing`:
   گره‌ها دوره‌ای تست می‌شوند و ترافیک روی کم‌تأخیرترین گره سالم می‌رود؛
   اگر هیچ تستی هنوز جواب نداده باشد، اولین گره مسیر جایگزین است.
-- حداکثر ۳۰۰ گره در `final_xray.json` می‌آید (با متغیر `MAX_FINAL_NODES`
+- حداکثر ۳۰۰ گره در کانفیگ واحد می‌آید (با متغیر `MAX_FINAL_NODES`
   قابل تغییر) تا تست دوره‌ای سبک بماند؛ چون چیدمان یکی‌درمیان است، ترکیب
   پروتکلی متعادل می‌ماند. فهرست کامل همیشه در `javidsub` است.
 - شبکهٔ خصوصی مستقیم می‌رود (عمداً دستهٔ geo کشور خاصی نیست تا نبودنش در فایل geo برنامه کل کانفیگ را خراب نکند)،

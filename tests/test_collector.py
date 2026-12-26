@@ -23,7 +23,7 @@ VMESS_JSON = {
 
 LINKS = [
     f"vless://{UUID}@vl.example.com:443?security=reality&sni=a.com"
-    f"&fp=chrome&pbk=KEY&sid=ab&type=tcp&flow=xtls-rprx-vision#V1",
+    f"&fp=chrome&pbk=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&sid=ab&type=tcp&flow=xtls-rprx-vision#V1",
     "vmess://" + base64.b64encode(
         json.dumps(VMESS_JSON).encode()).decode(),
     "trojan://secret@tr.example.com:443?sni=tr.example.com&type=ws"
@@ -38,8 +38,8 @@ LINKS = [
     "hy2://authpass@hy2.example.com:8443?insecure=1#H2",
     f"tuic://{UUID}:pw@tu.example.com:443?congestion_control=bbr"
     "&alpn=h3&sni=tu.example.com#TU1",
-    "wireguard://cHJpdmF0ZWtleQ%3D%3D@wg.example.com:51820"
-    "?publickey=cHVibGlja2V5&address=172.16.0.2%2F32#W1",
+    "wireguard://AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8%3D@wg.example.com:51820"
+    "?publickey=ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8%3D&address=172.16.0.2%2F32#W1",
     "socks5://user:pass@so.example.com:1080#SO1",
     "anytls://pw@at.example.com:443?sni=at.example.com#A1",
     "ssr://" + base64.urlsafe_b64encode(
@@ -133,18 +133,17 @@ class FinalJsonTests(unittest.TestCase):
             with open(os.path.join(tmp, "javidsub")) as fh:
                 self.assertEqual(len(fh.read().strip().splitlines()),
                                  len(LINKS))
-            # final_sub.txt اشتراک Base64 است، نه JSON؛ v2rayNG و
-            # MahsaNG همین قالب را به‌عنوان Subscription می‌خوانند.
+            # final_sub.txt کانفیگ واحد JSON با انتخاب خودکار است.
             with open(os.path.join(tmp, "final_sub.txt")) as fh:
-                final_sub = base64.b64decode(fh.read()).decode()
-            self.assertEqual(len(final_sub.strip().splitlines()),
-                             len(LINKS))
-            self.assertIn("trojan://", final_sub)
-            self.assertIn("tuic://", final_sub)
-            self.assertNotIn(" ", final_sub)  # فاصله در لینک‌ها نباشد
+                final_sub = json.load(fh)
+            self.assertIn("observatory", final_sub)
+            # قالب قدیمی vnext/servers در Xray جدید حذف شده است.
+            for outbound in final_sub["outbounds"]:
+                self.assertNotIn("vnext", outbound.get("settings", {}))
+                self.assertNotIn("servers", outbound.get("settings", {}))
             with open(os.path.join(
                     tmp, "json_configs", "final_xray.json")) as fh:
-                json.load(fh)  # JSON معتبر
+                self.assertEqual(json.load(fh), final_sub)
             with open(os.path.join(
                     tmp, "json_configs", "all_configs_b64.txt")) as fh:
                 decoded = base64.b64decode(fh.read()).decode()

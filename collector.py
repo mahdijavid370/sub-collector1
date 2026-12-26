@@ -9,13 +9,12 @@
 - ``json_configs/all_configs_b64.txt``: نسخهٔ Base64 فهرست کامل، برای
   برنامه‌هایی که اشتراک Base64 می‌خواهند.
 - ``json_configs/stats.json``: آمار تعداد هر پروتکل (بدون آدرس منبع‌ها).
-- ``final_sub.txt``: اشتراک استاندارد Base64 از همهٔ پروتکل‌ها؛ همان
-  قالبی که v2rayNG و MahsaNG و برنامه‌های مشابه به‌عنوان Subscription
-  می‌خوانند. (JSON کامل Xray اشتراک نیست و این برنامه‌ها آن را به‌عنوان
-  ساب وصل نمی‌کنند.)
-- ``json_configs/final_xray.json``: پیکربندی کامل Xray (JSON) با outbound
-  پروتکل‌های سازگار با Xray و انتخاب خودکار کم‌تأخیرترین گره، برای
-  استفاده به‌عنوان Custom Config.
+- ``final_sub.txt``: کانفیگ واحد JSON (Xray) با انتخاب خودکار
+  کم‌تأخیرترین گره (observatory + balancer از نوع leastPing)؛ بدون نیاز
+  به تست پینگ دستی. outboundها با قالب تخت جدید Xray ساخته می‌شوند،
+  چون قالب قدیمی vnext/servers در هسته‌های جدید حذف شده و کل کانفیگ را
+  خراب می‌کرد.
+- ``json_configs/final_xray.json``: کپی همان کانفیگ واحد.
 
 اگر هیچ کانفیگی پیدا نشود یا همهٔ منبع‌ها شکست بخورند، برنامه با کد خطای
 غیرصفر تمام می‌شود و فایل‌های قبلی دست‌نخورده می‌مانند.
@@ -638,10 +637,9 @@ def build_stream_settings(params: dict[str, str], host: str,
             if a.strip()]
     fingerprint = params.get("fp") or "chrome"
     if security == "tls":
-        tls: dict = {"serverName": sni, "fingerprint": fingerprint,
-                     "allowInsecure": _truthy(params.get("allowinsecure")
-                                              or params.get("insecure")
-                                              or "0")}
+        # allowInsecure در Xray جدید حذف شده؛ بودنش با مقدار true کل
+        # کانفیگ را خراب می‌کند، پس اصلاً نوشته نمی‌شود.
+        tls: dict = {"serverName": sni, "fingerprint": fingerprint}
         if alpn:
             tls["alpn"] = alpn
         stream["security"] = "tls"
@@ -667,17 +665,16 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
     proto = cfg.protocol
 
     if proto == "vless" or (proto == "vmess" and p.get("vmess_uri")):
-        user: dict = {"id": p["user"], "level": 8}
+        settings: dict = {"address": host, "port": port,
+                          "id": p["user"], "level": 8}
         if proto == "vless":
-            user["encryption"] = params.get("encryption") or "none"
+            settings["encryption"] = params.get("encryption") or "none"
             if params.get("flow"):
-                user["flow"] = params["flow"]
+                settings["flow"] = params["flow"]
         else:
-            user["alterId"] = 0
-            user["security"] = params.get("encryption") or "auto"
-        return {"tag": tag, "protocol": proto,
-                "settings": {"vnext": [{"address": host, "port": port,
-                                        "users": [user]}]},
+            settings["alterId"] = 0
+            settings["security"] = params.get("encryption") or "auto"
+        return {"tag": tag, "protocol": proto, "settings": settings,
                 "streamSettings": build_stream_settings(params, host)}
 
     if proto == "vmess":
@@ -699,11 +696,10 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
         except (TypeError, ValueError):
             alter_id = 0
         return {"tag": tag, "protocol": "vmess",
-                "settings": {"vnext": [{
-                    "address": host, "port": port,
-                    "users": [{"id": p["user"], "alterId": alter_id,
-                               "security": str(data.get("scy") or "auto"),
-                               "level": 8}]}]},
+                "settings": {"address": host, "port": port,
+                             "id": p["user"], "alterId": alter_id,
+                             "security": str(data.get("scy") or "auto"),
+                             "level": 8},
                 "streamSettings": build_stream_settings(vmess_params, host)}
 
     if proto == "trojan":
@@ -711,8 +707,8 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
                         "password": p["user"]}
         if params.get("flow"):
             server["flow"] = params["flow"]
-        return {"tag": tag, "protocol": "trojan",
-                "settings": {"servers": [server]},
+        server["level"] = 8
+        return {"tag": tag, "protocol": "trojan", "settings": server,
                 "streamSettings": build_stream_settings(
                     params, host, default_security="tls")}
 
@@ -720,20 +716,18 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
         if p.get("plugin"):
             return None  # پلاگین SIP003 در Xray JSON معادل مستقیمی ندارد
         return {"tag": tag, "protocol": "shadowsocks",
-                "settings": {"servers": [{
-                    "address": host, "port": port,
-                    "method": p["method"], "password": p["password"],
-                    "uot": True, "level": 8}]},
+                "settings": {"address": host, "port": port,
+                             "method": p["method"],
+                             "password": p["password"],
+                             "uot": True, "level": 8},
                 "streamSettings": {"network": "tcp"}}
 
     if proto in ("socks", "http"):
-        server = {"address": host, "port": port}
+        server = {"address": host, "port": port, "level": 8}
         if p.get("user"):
-            server["users"] = [{"user": p["user"],
-                                "pass": p.get("password") or "",
-                                "level": 8}]
-        return {"tag": tag, "protocol": proto,
-                "settings": {"servers": [server]}}
+            server["user"] = p["user"]
+            server["pass"] = p.get("password") or ""
+        return {"tag": tag, "protocol": proto, "settings": server}
 
     if proto == "wireguard":
         public_key = params.get("publickey") or params.get("publicKey") or ""
@@ -776,12 +770,7 @@ def to_xray_outbound(cfg: Config, tag: str) -> Optional[dict]:
                 "settings": {"version": 2, "address": host, "port": port},
                 "streamSettings": {
                     "network": "hysteria", "security": "tls",
-                    "tlsSettings": {
-                        "serverName": sni,
-                        "allowInsecure": _truthy(
-                            params.get("insecure") or "0"),
-                        "alpn": ["h3"],
-                    },
+                    "tlsSettings": {"serverName": sni, "alpn": ["h3"]},
                     "hysteriaSettings": {"version": 2, "auth": auth},
                 }}
 
@@ -812,65 +801,44 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
             outbounds.append(outbound)
 
     count = len(outbounds)
-    # فاصلهٔ تست هر گره: دست‌کم ۳۰ ثانیه، و با گره‌های بیشتر طوری زیاد
-    # می‌شود که نرخ متوسط تست از حدود ۲ درخواست در ثانیه بالاتر نرود.
-    probe_interval = max(30, (count + 1) // 2)
+    # فاصلهٔ تست هر گره: ۱۵ ثانیه برای مجموعه‌های معمولی، و با گره‌های
+    # بیشتر طوری زیاد می‌شود که سربار تست محدود بماند.
+    probe_interval = max(15, (count + 1) // 2)
     by_protocol = (stats or {}).get("by_protocol", {})
     summary = ", ".join(f"{k}:{v}" for k, v in by_protocol.items())
 
+    # عمداً ساده و سازگار: بدون بخش dns و بدون قانون geoip/geosite.
+    # نبودن یک دستهٔ geo در فایل‌های داخل برنامه (v2rayNG/MahsaNG) یا
+    # چرخهٔ DNS از مسیر پروکسی، کل کانفیگ واحد را از کار می‌اندازد.
     config: dict = {
-        "remarks": f"javidsub | {count} nodes in Xray"
-                   + (f" | all: {summary}" if summary else ""),
+        "remarks": "javidsub Auto"
+                   + (f" | {summary}" if summary else ""),
         "log": {"loglevel": "warning"},
-        "dns": {
-            "hosts": {
-                "dns.google": ["8.8.8.8", "8.8.4.4"],
-                "one.one.one.one": ["1.1.1.1", "1.0.0.1"],
-            },
-            "servers": [
-                "1.1.1.1",
-                {"address": "8.8.8.8",
-                 "domains": ["geosite:google", "domain:dns.google"]},
-                "localhost",
-            ],
-            "queryStrategy": "UseIP",
-            "tag": "dns-module",
-        },
-        "inbounds": [
-            {
-                "tag": "socks-in", "listen": "127.0.0.1", "port": 10808,
-                "protocol": "socks",
-                "settings": {"auth": "noauth", "udp": True, "userLevel": 8},
-                "sniffing": {"enabled": True,
-                             "destOverride": ["http", "tls", "quic"],
-                             "routeOnly": True},
-            },
-            {
-                "tag": "http-in", "listen": "127.0.0.1", "port": 10809,
-                "protocol": "http",
-                "settings": {"userLevel": 8},
-                "sniffing": {"enabled": True,
-                             "destOverride": ["http", "tls", "quic"],
-                             "routeOnly": True},
-            },
-        ],
+        "inbounds": [{
+            "tag": "socks-in", "listen": "127.0.0.1", "port": 10808,
+            "protocol": "socks",
+            "settings": {"auth": "noauth", "udp": True, "userLevel": 8},
+            "sniffing": {"enabled": True,
+                         "destOverride": ["http", "tls", "quic"],
+                         "routeOnly": True},
+        }],
         "outbounds": outbounds + [
             {"tag": "direct", "protocol": "freedom",
              "settings": {"domainStrategy": "UseIP"}},
             {"tag": "block", "protocol": "blackhole",
              "settings": {"response": {"type": "http"}}},
         ],
-        # observatory کلاسیک، نه burstObservatory: هستهٔ داخل v2rayNG و
-        # MahsaNG در نسخه‌های مختلف هر دو را پشتیبانی نمی‌کند و یک فیلد
-        # ناشناخته می‌تواند کل کانفیگ را از کار بیندازد.
+        # observatory کلاسیک + leastPing: خود Xray گره‌ها را دوره‌ای
+        # تست می‌کند و کم‌تأخیرترین گره سالم را انتخاب می‌کند؛ نیازی به
+        # تست پینگ دستی نیست.
         "observatory": {
             "subjectSelector": ["proxy-"],
-            "probeUrl": "https://www.gstatic.com/generate_204",
+            "probeURL": "https://www.gstatic.com/generate_204",
             "probeInterval": f"{probe_interval}s",
             "enableConcurrency": True,
         },
         "routing": {
-            "domainStrategy": "IPIfNonMatch",
+            "domainStrategy": "AsIs",
             "balancers": [{
                 "tag": "proxy-round",
                 "selector": ["proxy-"],
@@ -878,15 +846,11 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
                 "strategy": {"type": "leastPing"},
             }],
             "rules": [
-                # DNS داخلی از مسیر پروکسی (جلوگیری از نشت DNS)
-                {"type": "field", "inboundTag": ["dns-module"],
-                 "balancerTag": "proxy-round"},
-                # شبکهٔ خصوصی مستقیم. عمداً geoip/geosite کشور خاصی
-                # نیست: اگر فایل geo داخل برنامه آن دسته را نداشته
-                # باشد، کل کانفیگ لود نمی‌شود.
-                {"type": "field", "ip": ["geoip:private"],
-                 "outboundTag": "direct"},
-                {"type": "field", "domain": ["geosite:private"],
+                # شبکهٔ خصوصی مستقیم (با CIDR، بدون وابستگی به geo)
+                {"type": "field",
+                 "ip": ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12",
+                        "192.168.0.0/16", "::1/128", "fc00::/7",
+                        "fe80::/10"],
                  "outboundTag": "direct"},
                 # بقیه از کم‌تأخیرترین گره
                 {"type": "field", "network": "tcp,udp",
@@ -949,16 +913,16 @@ def write_outputs(configs: list[Config], stats: dict,
     _atomic_write(os.path.join(chunk_dir, "all_configs_b64.txt"),
                   b64_encode_text(raw_text) + "\n")
 
-    # final_sub.txt با همان نام قبلی، ولی اشتراک Base64 استاندارد:
-    # قالبی که v2rayNG/MahsaNG به‌عنوان Subscription می‌خوانند.
-    _atomic_write(os.path.join(base_dir, "final_sub.txt"),
-                  b64_encode_text(raw_text) + "\n")
-    _atomic_write(os.path.join(chunk_dir, "final_xray.json"),
-                  json.dumps(final_json, ensure_ascii=False, indent=2) + "\n")
+    # final_sub.txt با همان نام قبلی: کانفیگ واحد JSON با انتخاب
+    # خودکار کم‌تأخیرترین گره. نسخهٔ Base64 فهرست کامل در
+    # json_configs/all_configs_b64.txt و متن ساده در javidsub است.
+    final_text = json.dumps(final_json, ensure_ascii=False, indent=2) + "\n"
+    _atomic_write(os.path.join(base_dir, "final_sub.txt"), final_text)
+    _atomic_write(os.path.join(chunk_dir, "final_xray.json"), final_text)
 
     full_stats = dict(stats)
     full_stats.update({
-        "xray_nodes_in_final_xray": xray_count,
+        "xray_nodes_in_final_sub": xray_count,
         "generated_at_utc": datetime.now(timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"),
     })
@@ -1001,10 +965,10 @@ def main() -> int:
     except Exception as exc:
         logger.error("Writing outputs failed: %s", exc)
         return 1
-    logger.info("final_sub.txt: base64 subscription, %d links; "
-                "final_xray.json: %d Xray nodes (cap %d)",
-                stats["total"], full_stats["xray_nodes_in_final_xray"],
-                max_nodes)
+    logger.info("final_sub.txt: single JSON auto config, %d Xray nodes "
+                "(cap %d); javidsub: %d links",
+                full_stats["xray_nodes_in_final_sub"], max_nodes,
+                stats["total"])
     return 0
 
 
