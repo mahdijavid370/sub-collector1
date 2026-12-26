@@ -804,15 +804,11 @@ def generate_final_json(configs: list[Config], max_nodes: int = 300,
     # فاصلهٔ تست هر گره: ۱۵ ثانیه برای مجموعه‌های معمولی، و با گره‌های
     # بیشتر طوری زیاد می‌شود که سربار تست محدود بماند.
     probe_interval = max(15, (count + 1) // 2)
-    by_protocol = (stats or {}).get("by_protocol", {})
-    summary = ", ".join(f"{k}:{v}" for k, v in by_protocol.items())
-
     # عمداً ساده و سازگار: بدون بخش dns و بدون قانون geoip/geosite.
     # نبودن یک دستهٔ geo در فایل‌های داخل برنامه (v2rayNG/MahsaNG) یا
     # چرخهٔ DNS از مسیر پروکسی، کل کانفیگ واحد را از کار می‌اندازد.
     config: dict = {
-        "remarks": "javidsub Auto"
-                   + (f" | {summary}" if summary else ""),
+        "remarks": "javidsub Intelligent Selection",
         "log": {"loglevel": "warning"},
         "inbounds": [{
             "tag": "socks-in", "listen": "127.0.0.1", "port": 10808,
