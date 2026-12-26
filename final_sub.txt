@@ -1,5 +1,5 @@
 {
-  "remarks": "javidsub Auto | trojan:12, vless:12",
+  "remarks": "javidsub Intelligent Selection",
   "log": {
     "loglevel": "warning"
   },
